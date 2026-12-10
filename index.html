@@ -32,7 +32,6 @@
   <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
-  <link rel="icon" href="./static/images/favicon.svg">
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="./static/js/fontawesome.all.min.js"></script>
@@ -114,10 +113,11 @@
     <div class="hero-body">
       <img id="teaser" src="./static/images/teaser.png" alt="Paradigm of animatable 3D human Gaussians.">
       <h2 class="subtitle has-text-centered">
-        <span class="dnerf">Paradigm of animatable 3D human Gaussians. </span> Existing methods generate animatable 3D humans by either: (a) synthesizing multi-view images using
-a video generation model followed by per-subject optimization, or (b) implicitly learning the mapping between 2D images and 3D human surfaces using
-large-scale reconstruction models trained on self-constructed datasets. In contrast, we propose to (c) learn the mapping between 2D images and 3D humans
-with explicit human priors. This paradigm leads to more accurate reconstruction while reducing reliance on large-scale training data
+        <span class="dnerf">Paradigm of animatable 3D human Gaussians. </span> 
+        Existing methods generate animatable 3D humans by either: 
+        (a) synthesizing multi-view images using a video generation model followed by per-subject optimization, or 
+        (b) implicitly learning the mapping between 2D images and 3D human surfaces using large-scale reconstruction models trained on self-constructed datasets. In contrast, we propose to 
+        (c) learn the mapping between 2D images and 3D humans with explicit human priors. This paradigm leads to more accurate reconstruction while reducing reliance on large-scale training data
       </h2>
     </div>
   </div>
@@ -234,7 +234,17 @@ with explicit human priors. This paradigm leads to more accurate reconstruction 
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-3">Overview</h2>
-        <img src="./static/images/overview.png" alt="Overview of the D3Avatar framework.">
+        <figure>
+          <img src="./static/images/overview.png" alt="Overview of the D3Avatar framework.">
+          <figcaption class="mt-3 has-text-left">
+            Overview of the proposed D3Avatar. Guided by multi-view images, we first displace the vertices of a human prior model to align with the target
+            human scan surface, facilitating accurate feature lookup from the input images. Each face of the rectified mesh then aggregates vertex features resampled
+            from the images. We further subdivide each face and predict a 2D Gaussian for every subdivided face, forming our proposed GoS representation. With a
+            well-trained GoS reconstruction module, given a single-view image, we diffuse vertex features from visible to invisible regions using transformers equipped
+            with structural priors for the displacement and subdivision stages, respectively. The predicted features are then fed into the corresponding stages to generate
+            the human GoS, enabling 3D human rendering from a single image.
+          </figcaption>
+        </figure>
       </div>
     </div>
     <!--/ Overview. -->
@@ -260,6 +270,12 @@ with explicit human priors. This paradigm leads to more accurate reconstruction 
         <tbody></tbody>
       </table>
     </div>
+    <nav class="is-flex is-flex-wrap-wrap is-justify-content-center is-align-items-center mt-4" aria-label="Comparison pages">
+      <button class="button" id="comparison-prev" type="button" disabled>Previous</button>
+      <div class="is-flex mx-2" id="comparison-page-buttons"></div>
+      <button class="button" id="comparison-next" type="button" disabled>Next</button>
+      <span class="is-sr-only" id="comparison-page" role="status"></span>
+    </nav>
   </div>
 </section>
 
