@@ -89,24 +89,6 @@ body {
   /*color: #4286f4;*/
 }
 
-.publication-video {
-    position: relative;
-    width: 100%;
-    height: 0;
-    padding-bottom: 56.25%;
-
-    overflow: hidden;
-    border-radius: 10px !important;
-}
-
-.publication-video iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-}
-
 .publication-body img {
 }
 
@@ -154,4 +136,32 @@ body {
 }
 #interpolation-image-wrapper img {
   border-radius: 5px;
+}
+
+.comparison-scroll {
+  overflow-x: auto;
+}
+
+.comparison-table {
+  width: 100%;
+  min-width: 42rem;
+  table-layout: fixed;
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: 0.25rem;
+  vertical-align: middle;
+}
+
+.comparison-table thead th {
+  text-align: center;
+}
+
+.comparison-table img,
+.comparison-table video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
 }
