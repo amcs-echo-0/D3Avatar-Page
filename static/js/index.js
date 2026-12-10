@@ -31,8 +31,26 @@ document.addEventListener('DOMContentLoaded', function() {
     '00168_Inner_00081_01', '00175_Inner_00071_01', '00176_Inner_00071_00',
     '00180_Inner_00021_01', '00188_Inner_00051_00'
   ];
-  var table = document.querySelector('.comparison-table');
+  var section = document.getElementById('qualitative-comparison');
+  var table = section.querySelector('.comparison-table');
   var body = table.tBodies[0];
+  var previous = document.getElementById('comparison-prev');
+  var next = document.getElementById('comparison-next');
+  var pageButtonGroup = document.getElementById('comparison-page-buttons');
+  var pageStatus = document.getElementById('comparison-page');
+  var pageSize = 5;
+  var pageCount = Math.ceil(samples.length / pageSize);
+  var page = 0;
+  var pageButtons = Array.from({ length: pageCount }, function(_, index) {
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'pagination-link';
+    button.textContent = index + 1;
+    button.setAttribute('aria-label', 'Page ' + (index + 1));
+    button.addEventListener('click', function() { goToPage(index); });
+    pageButtonGroup.appendChild(button);
+    return button;
+  });
   var methods = Array.from(table.querySelectorAll('th[data-method]'), function(header) {
     return header.dataset.method;
   });
@@ -44,7 +62,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
-  samples.forEach(function(sample) {
+  function addSample(sample) {
     var row = body.insertRow();
     var image = document.createElement('img');
     image.alt = 'Input image for ' + sample;
@@ -128,7 +146,46 @@ document.addEventListener('DOMContentLoaded', function() {
       if (visible) leader.play().catch(function() {});
     });
     rowObserver.observe(row);
+  }
+
+  function renderPage() {
+    rowObserver.disconnect();
+    rowObserver.takeRecords();
+    Array.from(body.rows).forEach(function(row) {
+      rowPlayback.get(row)(false);
+    });
+    body.querySelectorAll('video[src]').forEach(function(video) {
+      video.removeAttribute('src');
+      video.load();
+    });
+    body.replaceChildren();
+
+    var start = page * pageSize;
+    samples.slice(start, start + pageSize).forEach(addSample);
+    previous.disabled = page === 0;
+    next.disabled = page === pageCount - 1;
+    pageButtons.forEach(function(button, index) {
+      var current = index === page;
+      button.classList.toggle('is-current', current);
+      button.setAttribute('aria-current', current ? 'page' : 'false');
+    });
+    pageStatus.textContent = 'Page ' + (page + 1) + ' of ' + pageCount;
+  }
+
+  function goToPage(index) {
+    if (index === page) return;
+    page = index;
+    renderPage();
+    section.scrollIntoView();
+  }
+
+  previous.addEventListener('click', function() {
+    goToPage(page - 1);
   });
+  next.addEventListener('click', function() {
+    goToPage(page + 1);
+  });
+  renderPage();
 });
 
 
